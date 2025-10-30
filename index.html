@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Acadêmica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- TELA DE LOGIN PRINCIPAL -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <h1>🎓 IES Academy</h1>
+                <p>Sistema de Gestão Acadêmica</p>
+                
+                <!-- Login Geral -->
+                <div class="login-section">
+                    <h3>🔐 Login Geral</h3>
+                    <form id="loginForm" class="login-form">
+                        <input type="email" id="loginEmail" placeholder="E-mail" required>
+                        <input type="password" id="loginSenha" placeholder="Senha" required>
+                        <button type="submit">Entrar</button>
+                    </form>
+                </div>
+
+                <!-- Login Específico para Alunos -->
+                <div class="login-section">
+                    <h3>🎓 Área do Aluno</h3>
+                    <div class="aluno-options">
+                        <button class="btn-aluno" onclick="showCadastroAluno()">
+                            📝 Fazer Matrícula
+                        </button>
+                        <button class="btn-aluno secondary" onclick="showLoginAluno()">
+                            🔐 Já sou Aluno
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Acesso Rápido -->
+                <div class="login-links">
+                    <div class="login-option" onclick="showLoginProfessor()">
+                        <h4>👨‍🏫 Sou Professor</h4>
+                        <p>Faça login com suas credenciais</p>
+                    </div>
+                    <div class="login-option" onclick="showLoginSecretaria()">
+                        <h4>🏢 Sou Secretaria</h4>
+                        <p>Acesso administrativo</p>
+                    </div>
+                </div>
+
+                <div class="login-info">
+                    <p><strong>Acesso Admin:</strong> admin@ies.edu | 123456</p>
+                    <p><strong>Professores:</strong> prof.marcos@ies.edu | prof.mateus@ies.edu | prof.jonas@ies.edu | 123456</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN ESPECÍFICO ALUNO -->
+        <div id="alunoLoginPage" class="page">
+            <div class="login-container">
+                <h1>🎓 Login do Aluno</h1>
+                <form id="alunoLoginForm" class="login-form">
+                    <input type="email" id="alunoLoginEmail" placeholder="E-mail do aluno" required>
+                    <input type="password" id="alunoLoginSenha" placeholder="Senha" required>
+                    <button type="submit">Entrar como Aluno</button>
+                </form>
+                <button type="button" onclick="showLogin()" class="btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- CADASTRO ALUNO COM PAGAMENTO -->
+        <div id="cadastroPage" class="page">
+            <div class="cadastro-container">
+                <h2>📝 Matrícula do Aluno</h2>
+                
+                <!-- Formulário de Dados Pessoais -->
+                <div class="form-section">
+                    <h3>👤 Dados Pessoais</h3>
+                    <form id="cadastroForm" class="cadastro-form">
+                        <div class="form-group">
+                            <input type="text" id="cadNome" placeholder="Nome Completo" required>
+                            <input type="email" id="cadEmail" placeholder="E-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="cadSenha" placeholder="Senha" required>
+                            <input type="text" id="cadCPF" placeholder="CPF" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="cadTelefone" placeholder="Telefone" required>
+                            <select id="cadCurso" required onchange="atualizarValorCurso()">
+                                <option value="">Selecione o Curso</option>
+                                <option value="Administração" data-valor="450">Administração - R$ 450,00</option>
+                                <option value="Ciência da Computação" data-valor="550">Ciência da Computação - R$ 550,00</option>
+                                <option value="Direito" data-valor="600">Direito - R$ 600,00</option>
+                                <option value="Enfermagem" data-valor="500">Enfermagem - R$ 500,00</option>
+                                <option value="Engenharia Civil" data-valor="650">Engenharia Civil - R$ 650,00</option>
+                                <option value="Pedagogia" data-valor="400">Pedagogia - R$ 400,00</option>
+                                <option value="Psicologia" data-valor="580">Psicologia - R$ 580,00</option>
+                                <option value="Sistemas de Informação" data-valor="520">Sistemas de Informação - R$ 520,00</option>
+                                <option value="Medicina" data-valor="2500">Medicina - R$ 2.500,00</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="cadTurno" required>
+                                <option value="">Selecione o Turno</option>
+                                <option value="Matutino">Matutino</option>
+                                <option value="Vespertino">Vespertino</option>
+                                <option value="Noturno">Noturno</option>
+                                <option value="Integral">Integral</option>
+                            </select>
+                        </div>
+
+                        <!-- Seção de Pagamento -->
+                        <div class="form-section">
+                            <h3>💳 Pagamento da Matrícula</h3>
+                            <div class="valor-curso">
+                                <strong>Valor da 1ª Parcela: <span id="valorCurso">R$ 0,00</span></strong>
+                            </div>
+                            
+                            <div class="metodos-pagamento">
+                                <label class="metodo-pagamento">
+                                    <input type="radio" name="metodoPagamento" value="pix" required>
+                                    <div class="metodo-content">
+                                        <span class="metodo-icon">⚡</span>
+                                        <span class="metodo-text">PIX</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="metodo-pagamento">
+                                    <input type="radio" name="metodoPagamento" value="cartao">
+                                    <div class="metodo-content">
+                                        <span class="metodo-icon">💳</span>
+                                        <span class="metodo-text">Cartão de Crédito</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="metodo-pagamento">
+                                    <input type="radio" name="metodoPagamento" value="boleto">
+                                    <div class="metodo-content">
+                                        <span class="metodo-icon">📄</span>
+                                        <span class="metodo-text">Boleto Bancário</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit">Finalizar Matrícula e Pagamento</button>
+                        <button type="button" onclick="showLogin()">Voltar ao Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN PROFESSOR -->
+        <div id="professorLoginPage" class="page">
+            <div class="login-container">
+                <h1>👨‍🏫 Login Professor</h1>
+                <form id="professorLoginForm" class="login-form">
+                    <input type="email" id="professorEmail" placeholder="E-mail do Professor" required>
+                    <input type="password" id="professorSenha" placeholder="Senha" required>
+                    <button type="submit">Entrar como Professor</button>
+                </form>
+                <button type="button" onclick="showLogin()" class="btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- LOGIN SECRETARIA -->
+        <div id="secretariaLoginPage" class="page">
+            <div class="login-container">
+                <h1>🏢 Login Secretaria</h1>
+                <form id="secretariaLoginForm" class="login-form">
+                    <input type="email" id="secretariaEmail" placeholder="E-mail da Secretaria" required>
+                    <input type="password" id="secretariaSenha" placeholder="Senha" required>
+                    <button type="submit">Entrar como Secretaria</button>
+                </form>
+                <button type="button" onclick="showLogin()" class="btn-back">Voltar</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD ADMIN -->
+        <div id="adminPage" class="page">
+            <header class="header">
+                <h1>👨‍💼 Painel Administrativo</h1>
+                <div class="user-info">
+                    <span id="adminNome"></span>
+                    <button onclick="logout()">Sair</button>
+                </div>
+            </header>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="showTab('admin-dashboard')">Dashboard</button>
+                <button class="tab-btn" onclick="showTab('admin-usuarios')">Usuários</button>
+                <button class="tab-btn" onclick="showTab('admin-disciplinas')">Disciplinas</button>
+                <button class="tab-btn" onclick="showTab('admin-turmas')">Turmas</button>
+                <button class="tab-btn" onclick="showTab('admin-grade')">Grade Horária</button>
+                <button class="tab-btn" onclick="showTab('admin-relatorios')">Relatórios</button>
+            </nav>
+
+            <div class="tab-content">
+                <!-- Dashboard Admin -->
+                <div id="admin-dashboard" class="tab-pane active">
+                    <div class="section-header">
+                        <h2>📊 Visão Geral</h2>
+                        <button class="btn-primary" onclick="atualizarDashboard()">🔄 Atualizar</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total de Alunos</h3>
+                            <span id="totalAlunos">1600</span>
+                            <small style="color: #666; font-size: 12px;">(inclui dados de demonstração)</small>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total de Professores</h3>
+                            <span id="totalProfessores">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Turmas Ativas</h3>
+                            <span id="totalTurmas">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Disciplinas</h3>
+                            <span id="totalDisciplinas">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gerenciar Usuários -->
+                <div id="admin-usuarios" class="tab-pane">
+                    <div class="section-header">
+                        <h2>👥 Gerenciar Usuários</h2>
+                        <button class="btn-primary" onclick="showModal('addUsuario')">+ Novo Usuário</button>
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="filterTipo" onchange="carregarUsuarios()">
+                            <option value="">Todos os Tipos</option>
+                            <option value="professor">Professores</option>
+                            <option value="aluno">Alunos</option>
+                            <option value="secretaria">Secretaria</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="tabelaUsuarios">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Tipo</th>
+                                    <th>Curso</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usuariosBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gerenciar Disciplinas -->
+                <div id="admin-disciplinas" class="tab-pane">
+                    <div class="section-header">
+                        <h2>📚 Gerenciar Disciplinas</h2>
+                        <button class="btn-primary" onclick="showModal('addDisciplina')">+ Nova Disciplina</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="tabelaDisciplinas">
+                            <thead>
+                                <tr>
+                                    <th>Disciplina</th>
+                                    <th>Código</th>
+                                    <th>Professor</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="disciplinasBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gerenciar Turmas -->
+                <div id="admin-turmas" class="tab-pane">
+                    <div class="section-header">
+                        <h2>🏫 Gerenciar Turmas</h2>
+                        <button class="btn-primary" onclick="showModal('addTurma')">+ Nova Turma</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="tabelaTurmas">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Curso</th>
+                                    <th>Período</th>
+                                    <th>Disciplinas</th>
+                                    <th>Alunos</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="turmasBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grade Horária -->
+                <div id="admin-grade" class="tab-pane">
+                    <div class="section-header">
+                        <h2>🕒 Grade Horária</h2>
+                        <button class="btn-primary" onclick="carregarGradeComFiltros()">🔍 Aplicar Filtros</button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="filterGradeTurma" placeholder="Filtrar por turma...">
+                        <select id="filterGradeCurso">
+                            <option value="">Todos os cursos</option>
+                        </select>
+                        <input type="text" id="filterGradeProfessor" placeholder="Filtrar por professor...">
+                        <select id="filterGradePeriodo">
+                            <option value="">Todos os períodos</option>
+                        </select>
+                        <select id="filterGradeDia">
+                            <option value="">Todos os dias</option>
+                            <option value="Segunda-feira">Segunda-feira</option>
+                            <option value="Terça-feira">Terça-feira</option>
+                            <option value="Quarta-feira">Quarta-feira</option>
+                            <option value="Quinta-feira">Quinta-feira</option>
+                            <option value="Sexta-feira">Sexta-feira</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="tabelaGrade">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Dia</th>
+                                    <th>Horário</th>
+                                    <th>Disciplina</th>
+                                    <th>Turma</th>
+                                    <th>Curso</th>
+                                    <th>Professor</th>
+                                    <th>Sala</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradeBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Relatórios COMPLETOS -->
+                <div id="admin-relatorios" class="tab-pane">
+                    <div class="section-header">
+                        <h2>📈 Relatórios Detalhados</h2>
+                        <div class="relatorios-filtros">
+                            <select id="filtroRelatorioPeriodo">
+                                <option value="">Todos os períodos</option>
+                                <option value="2024.1">2024.1</option>
+                                <option value="2024.2">2024.2</option>
+                            </select>
+                            <select id="filtroRelatorioCurso">
+                                <option value="">Todos os cursos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid-expanded">
+                        <div class="report-card-large" onclick="gerarRelatorioTurmasCompleto()">
+                            <div class="report-icon">🏫</div>
+                            <h3>Relatório Completo de Turmas</h3>
+                            <p>Lista detalhada de todas as turmas com disciplinas, professores e horários</p>
+                            <div class="report-info">
+                                <span>📋 PDF Detalhado</span>
+                                <span>⏱️ Completo</span>
+                            </div>
+                        </div>
+
+                        <div class="report-card-large" onclick="gerarRelatorioDisciplinasCursos()">
+                            <div class="report-icon">📚</div>
+                            <h3>Disciplinas por Curso</h3>
+                            <p>Mapeamento de todas as disciplinas em cada curso da instituição</p>
+                            <div class="report-info">
+                                <span>📊 Análise Curricular</span>
+                                <span>🎯 Multicurso</span>
+                            </div>
+                        </div>
+
+                        <div class="report-card-large" onclick="gerarRelatorioProfessoresAtividades()">
+                            <div class="report-icon">👨‍🏫</div>
+                            <h3>Professores e Atividades</h3>
+                            <p>Relatório de carga horária e disciplinas por professor</p>
+                            <div class="report-info">
+                                <span>📅 Carga Horária</span>
+                                <span>📈 Desempenho</span>
+                            </div>
+                        </div>
+
+                        <div class="report-card-large" onclick="gerarRelatorioMatriculas()">
+                            <div class="report-icon">🎓</div>
+                            <h3>Controle de Matrículas</h3>
+                            <p>Relatório de alunos matriculados por turma e curso</p>
+                            <div class="report-info">
+                                <span>👥 Alunos</span>
+                                <span>📊 Estatísticas</span>
+                            </div>
+                        </div>
+
+                        <div class="report-card-large" onclick="gerarRelatorioFinanceiro()">
+                            <div class="report-icon">💰</div>
+                            <h3>Relatório Financeiro</h3>
+                            <p>Projeção de receita por curso e mensalidades</p>
+                            <div class="report-info">
+                                <span>💵 Financeiro</span>
+                                <span>📈 Projeções</span>
+                            </div>
+                        </div>
+
+                        <div class="report-card-large" onclick="gerarRelatorioFrequenciaGeral()">
+                            <div class="report-icon">📅</div>
+                            <h3>Frequência Geral</h3>
+                            <p>Controle de presença e faltas por disciplina</p>
+                            <div class="report-info">
+                                <span>✅ Frequência</span>
+                                <span>📋 Controle</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DOCUMENTOS ORGANIZADOS -->
+                    <div class="documentos-section">
+                        <h3>📁 Documentos e Formulários</h3>
+                        <div class="documentos-grid">
+                            <div class="documento-item" onclick="gerarModeloContrato()">
+                                <div class="doc-icon">📄</div>
+                                <h4>Modelo de Contrato</h4>
+                                <p>Contrato padrão para matrícula de alunos</p>
+                            </div>
+                            <div class="documento-item" onclick="gerarDeclaracaoMatricula()">
+                                <div class="doc-icon">🏫</div>
+                                <h4>Declaração de Matrícula</h4>
+                                <p>Modelo padrão para declarações</p>
+                            </div>
+                            <div class="documento-item" onclick="gerarHistoricoEscolar()">
+                                <div class="doc-icon">📊</div>
+                                <h4>Histórico Escolar</h4>
+                                <p>Modelo de histórico padrão</p>
+                            </div>
+                            <div class="documento-item" onclick="gerarAtestadoFrequencia()">
+                                <div class="doc-icon">✅</div>
+                                <h4>Atestado de Frequência</h4>
+                                <p>Modelo para atestados de frequência</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PROFESSOR -->
+        <div id="professorPage" class="page">
+            <header class="header">
+                <h1>👨‍🏫 Portal do Professor</h1>
+                <div class="user-info">
+                    <span id="professorNome"></span>
+                    <button onclick="logout()">Sair</button>
+                </div>
+            </header>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="showTab('prof-turmas')">Minhas Turmas</button>
+                <button class="tab-btn" onclick="showTab('prof-atividades')">Atividades</button>
+                <button class="tab-btn" onclick="showTab('prof-relatorios')">Relatórios</button>
+            </nav>
+
+            <div class="tab-content">
+                <div id="prof-turmas" class="tab-pane active">
+                    <h2>🎒 Minhas Turmas</h2>
+                    <div class="info-alerta">
+                        <p><strong>💡 Sistema de Demonstração:</strong> Sua turma inclui alunos fictícios para melhor experiência de teste.</p>
+                    </div>
+                    <div id="professorTurmas" class="cards-container"></div>
+                </div>
+
+                <div id="prof-atividades" class="tab-pane">
+                    <div class="section-header">
+                        <h2>📚 Atividades</h2>
+                        <button class="btn-primary" onclick="showModal('addAtividade')">+ Nova Atividade</button>
+                    </div>
+                    <div id="professorAtividades" class="cards-container"></div>
+                </div>
+
+                <div id="prof-relatorios" class="tab-pane">
+                    <h2>📊 Meus Relatórios</h2>
+                    <div class="reports-grid">
+                        <div class="report-card" onclick="gerarRelatorioFrequencia()">
+                            <h3>📅 Controle de Frequência</h3>
+                            <p>Registro de presenças</p>
+                        </div>
+                        <div class="report-card" onclick="gerarRelatorioNotas()">
+                            <h3>🎯 Desempenho dos Alunos</h3>
+                            <p>Notas e avaliações</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL ALUNO -->
+        <div id="alunoPage" class="page">
+            <header class="header">
+                <h1>🎓 Portal do Aluno</h1>
+                <div class="user-info">
+                    <span id="alunoNome"></span>
+                    <button onclick="logout()">Sair</button>
+                </div>
+            </header>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="showTab('aluno-turmas')">Minhas Turmas</button>
+                <button class="tab-btn" onclick="showTab('aluno-atividades')">Atividades</button>
+                <button class="tab-btn" onclick="showTab('aluno-boletim')">Boletim</button>
+                <button class="tab-btn" onclick="showTab('aluno-grade')">Minha Grade</button>
+                <button class="tab-btn" onclick="showTab('aluno-mensalidades')">Mensalidades</button>
+                <button class="tab-btn" onclick="showTab('aluno-secretaria')">Secretaria Online</button>
+            </nav>
+
+            <div class="tab-content">
+                <div id="aluno-turmas" class="tab-pane active">
+                    <h2>📚 Minhas Turmas</h2>
+                    <div id="alunoTurmas" class="cards-container"></div>
+                </div>
+
+                <div id="aluno-atividades" class="tab-pane">
+                    <h2>📝 Atividades Pendentes</h2>
+                    <div id="alunoAtividades" class="cards-container"></div>
+                </div>
+
+                <div id="aluno-boletim" class="tab-pane">
+                    <h2>📊 Meu Desempenho</h2>
+                    <div id="alunoBoletim" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Disciplina</th>
+                                    <th>Frequência</th>
+                                    <th>Nota</th>
+                                    <th>Situação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="boletimBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="aluno-grade" class="tab-pane">
+                    <h2>🕒 Minha Grade Horária - 1º Semestre 2024</h2>
+                    <div class="info-alerta">
+                        <p><strong>👨‍🏫 Professores:</strong> Marcos Silva, Mateus Oliveira e Jonas Santos</p>
+                    </div>
+                    <div id="alunoGrade" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Dia</th>
+                                    <th>Horário</th>
+                                    <th>Disciplina</th>
+                                    <th>Professor</th>
+                                    <th>Sala</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradeAlunoBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">Carregando sua grade horária...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- NOVA ABA: MENSALIDADES -->
+                <div id="aluno-mensalidades" class="tab-pane">
+                    <div class="section-header">
+                        <h2>💰 Controle de Mensalidades</h2>
+                        <button class="btn-primary" onclick="carregarMensalidades()">🔄 Atualizar</button>
+                    </div>
+
+                    <div class="resumo-financeiro">
+                        <div class="resumo-card">
+                            <h3>📊 Resumo Financeiro</h3>
+                            <div class="resumo-info">
+                                <div class="resumo-item">
+                                    <span class="label">Total de Parcelas:</span>
+                                    <span class="value" id="totalParcelas">0</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="label">Pagas:</span>
+                                    <span class="value status-paga" id="parcelasPagas">0</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="label">Pendentes:</span>
+                                    <span class="value status-pendente" id="parcelasPendentes">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <h3>📅 Minhas Mensalidades</h3>
+                        <table id="tabelaMensalidades">
+                            <thead>
+                                <tr>
+                                    <th>Parcela</th>
+                                    <th>Valor</th>
+                                    <th>Vencimento</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mensalidadesBody">
+                                <tr>
+                                    <td colspan="5" class="no-data">Carregando mensalidades...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Histórico de Pagamentos -->
+                    <div class="table-container" style="margin-top: 30px;">
+                        <h3>📋 Histórico de Pagamentos</h3>
+                        <table id="tabelaPagamentos">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Método</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                    <th>Código</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pagamentosBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">Carregando histórico...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="aluno-secretaria" class="tab-pane">
+                    <h2>🏢 Secretaria Online</h2>
+                    <div class="secretaria-info">
+                        <div class="contact-card">
+                            <h3>📞 Contatos</h3>
+                            <p><strong>Telefone:</strong> (11) 3456-7890</p>
+                            <p><strong>E-mail:</strong> secretaria@ies.edu</p>
+                            <p><strong>Atendimento:</strong> Seg-Sex, 8h-18h</p>
+                        </div>
+                        <div class="contact-card">
+                            <h3>📋 Serviços</h3>
+                            <ul>
+                                <li>Histórico Escolar</li>
+                                <li>Declarações</li>
+                                <li>Atestados</li>
+                                <li>Rematrícula</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTAL SECRETARIA COMPLETO MODIFICADO -->
+        <div id="secretariaPage" class="page">
+            <header class="header">
+                <h1>🏢 Portal da Secretaria</h1>
+                <div class="user-info">
+                    <span id="secretariaNome"></span>
+                    <button onclick="logout()">Sair</button>
+                </div>
+            </header>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="showTab('sec-dashboard')">Dashboard</button>
+                <button class="tab-btn" onclick="showTab('sec-alunos')">Alunos</button>
+                <button class="tab-btn" onclick="showTab('sec-documentos')">Documentos</button>
+                <button class="tab-btn" onclick="showTab('sec-comunicados')">Comunicados</button>
+            </nav>
+
+            <div class="tab-content">
+                <!-- DASHBOARD SECRETARIA COM 7 DOCUMENTOS -->
+                <div id="sec-dashboard" class="tab-pane active">
+                    <h2>📊 Dashboard Secretaria</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Alunos Matriculados</h3>
+                            <span id="secTotalAlunos">1600</span>
+                            <small style="color: #666; font-size: 12px;">(dados institucionais)</small>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Matrículas Pendentes</h3>
+                            <span id="secMatriculasPendentes">105</span>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Documentos Solicitados</h3>
+                            <span id="secDocumentos">39474/span>
+                        </div>
+                    </div>
+
+                    <div class="documentos-pendentes" style="margin-top: 30px;">
+                        <h3>📋 Documentos Solicitados - últimos 100 solicitado</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Aluno</th>
+                                        <th>Documento</th>
+                                        <th>Data Solicitação</th>
+                                        <th>Status</th>
+                                        <th>Prazo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ana Silva</td>
+                                        <td>Histórico Escolar</td>
+                                        <td>15/03/2024</td>
+                                        <td><span class="status pendente">Pendente</span></td>
+                                        <td>22/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Carlos Oliveira</td>
+                                        <td>Declaração de Matrícula</td>
+                                        <td>14/03/2024</td>
+                                        <td><span class="status ativo">Emitido</span></td>
+                                        <td>21/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mariana Santos</td>
+                                        <td>Atestado de Frequência</td>
+                                        <td>13/03/2024</td>
+                                        <td><span class="status pendente">Pendente</span></td>
+                                        <td>20/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>João Pereira</td>
+                                        <td>Comprovante de Regularidade</td>
+                                        <td>12/03/2024</td>
+                                        <td><span class="status ativo">Emitido</span></td>
+                                        <td>19/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Juliana Costa</td>
+                                        <td>Programa de Disciplina</td>
+                                        <td>11/03/2024</td>
+                                        <td><span class="status pendente">Pendente</span></td>
+                                        <td>18/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pedro Almeida</td>
+                                        <td>Declaração para Estágio</td>
+                                        <td>10/03/2024</td>
+                                        <td><span class="status ativo">Emitido</span></td>
+                                        <td>17/03/2024</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Camila Rodrigues</td>
+                                        <td>Transferência</td>
+                                        <td>09/03/2024</td>
+                                        <td><span class="status pendente">Pendente</span></td>
+                                        <td>16/03/2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ABA ALUNOS (mantida original) -->
+                <div id="sec-alunos" class="tab-pane">
+                    <h2>👥 Gerenciar Alunos</h2>
+                    <div class="no-data">
+                        <p>Funcionalidade em desenvolvimento...</p>
+                    </div>
+                </div>
+                
+                <!-- ABA DOCUMENTOS COMPLETA -->
+                <div id="sec-documentos" class="tab-pane">
+                    <h2>📄 Gerenciar Documentos</h2>
+                    <div class="documentos-lista">
+                        <div class="section-header">
+                            <h3>Documentos Disponíveis para Emissão</h3>
+                            <button class="btn-primary">+ Novo Documento</button>
+                        </div>
+
+                        <div class="cards-container">
+                            <div class="card">
+                                <h3>📋 Declaração de Matrícula</h3>
+                                <p><strong>Solicitações:</strong> 23 este mês</p>
+                                <p><strong>Prazo:</strong> 24 horas</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>📊 Histórico Escolar</h3>
+                                <p><strong>Solicitações:</strong> 15 este mês</p>
+                                <p><strong>Prazo:</strong> 48 horas</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>✅ Atestado de Frequência</h3>
+                                <p><strong>Solicitações:</strong> 18 este mês</p>
+                                <p><strong>Prazo:</strong> 24 horas</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>🎓 Declaração de Conclusão</h3>
+                                <p><strong>Solicitações:</strong> 8 este mês</p>
+                                <p><strong>Prazo:</strong> 72 horas</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>📝 Programa de Disciplina</h3>
+                                <p><strong>Solicitações:</strong> 12 este mês</p>
+                                <p><strong>Prazo:</strong> 24 horas</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>🔄 Transferência</h3>
+                                <p><strong>Solicitações:</strong> 5 este mês</p>
+                                <p><strong>Prazo:</strong> 5 dias</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Emitir</button>
+                                    <button class="btn-sm">Modelo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ABA COMUNICADOS COMPLETA -->
+                <div id="sec-comunicados" class="tab-pane">
+                    <h2>📢 Comunicados e Avisos</h2>
+                    <div class="comunicados-container">
+                        <div class="section-header">
+                            <h3>Comunicados Ativos</h3>
+                            <button class="btn-primary">+ Novo Comunicado</button>
+                        </div>
+
+                        <div class="cards-container">
+                            <div class="card">
+                                <h3>🎓 Cerimônia de Colação de Grau</h3>
+                                <p><strong>Data:</strong> 15 de Abril de 2024</p>
+                                <p><strong>Local:</strong> Auditório Principal</p>
+                                <p>Cerimônia de formatura dos cursos de Administração e Direito.</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Editar</button>
+                                    <button class="btn-sm">Arquivar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>📚 Período de Matrículas 2024.2</h3>
+                                <p><strong>Início:</strong> 01 de Junho de 2024</p>
+                                <p><strong>Término:</strong> 15 de Junho de 2024</p>
+                                <p>Matrículas abertas para todos os cursos.</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Editar</button>
+                                    <button class="btn-sm">Arquivar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>🛠️ Manutenção do Sistema</h3>
+                                <p><strong>Data:</strong> 20 de Março de 2024</p>
+                                <p><strong>Horário:</strong> 02:00 - 06:00</p>
+                                <p>O sistema ficará indisponível para manutenção programada.</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Editar</button>
+                                    <button class="btn-sm">Arquivar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>🏫 Feriado Institucional</h3>
+                                <p><strong>Data:</strong> 21 de Abril de 2024</p>
+                                <p><strong>Motivo:</strong> Dia de Tiradentes</p>
+                                <p>Não haverá expediente neste dia.</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Editar</button>
+                                    <button class="btn-sm">Arquivar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>📅 Calendário Acadêmico 2024</h3>
+                                <p><strong>Publicação:</strong> 10 de Março de 2024</p>
+                                <p>Novo calendário acadêmico disponível para download.</p>
+                                <div class="card-actions">
+                                    <button class="btn-sm">Editar</button>
+                                    <button class="btn-sm">Visualizar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comunicados-arquivados" style="margin-top: 40px;">
+                            <h3>📁 Comunicados Arquivados</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Assunto</th>
+                                            <th>Data Publicação</th>
+                                            <th>Status</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Recesso de Final de Ano</td>
+                                            <td>15/12/2023</td>
+                                            <td><span class="status inativo">Arquivado</span></td>
+                                            <td><button class="btn-sm">Restaurar</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Processo Seletivo 2024</td>
+                                            <td>10/11/2023</td>
+                                            <td><span class="status inativo">Arquivado</span></td>
+                                            <td><button class="btn-sm">Restaurar</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAIS (mantidos originais) -->
+    <div id="modals">
+        <!-- Modal Add Usuário -->
+        <div id="addUsuario" class="modal">
+            <div class="modal-content">
+                <h3>➕ Adicionar Usuário</h3>
+                <form id="formAddUsuario">
+                    <select id="addUsuarioTipo" required>
+                        <option value="">Tipo de Usuário</option>
+                        <option value="professor">Professor</option>
+                        <option value="secretaria">Secretaria</option>
+                    </select>
+                    <input type="text" id="addUsuarioNome" placeholder="Nome Completo" required>
+                    <input type="email" id="addUsuarioEmail" placeholder="E-mail" required>
+                    <input type="password" id="addUsuarioSenha" placeholder="Senha" required>
+                    <input type="text" id="addUsuarioCPF" placeholder="CPF">
+                    <input type="tel" id="addUsuarioTelefone" placeholder="Telefone">
+                    <select id="addUsuarioCurso">
+                        <option value="">Curso (opcional)</option>
+                        <option value="Administração">Administração</option>
+                        <option value="Ciência da Computação">Ciência da Computação</option>
+                        <option value="Direito">Direito</option>
+                        <option value="Enfermagem">Enfermagem</option>
+                        <option value="Engenharia Civil">Engenharia Civil</option>
+                        <option value="Pedagogia">Pedagogia</option>
+                        <option value="Psicologia">Psicologia</option>
+                        <option value="Sistemas de Informação">Sistemas de Informação</option>
+                        <option value="Medicina">Medicina</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Salvar</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Editar Usuário -->
+        <div id="editUsuario" class="modal">
+            <div class="modal-content">
+                <h3>✏️ Editar Usuário</h3>
+                <form id="formEditUsuario">
+                    <input type="hidden" id="editUsuarioId">
+                    <input type="text" id="editUsuarioNome" placeholder="Nome Completo" required>
+                    <input type="email" id="editUsuarioEmail" placeholder="E-mail" required>
+                    <input type="text" id="editUsuarioCPF" placeholder="CPF">
+                    <input type="tel" id="editUsuarioTelefone" placeholder="Telefone">
+                    <select id="editUsuarioCurso">
+                        <option value="">Curso (opcional)</option>
+                        <option value="Administração">Administração</option>
+                        <option value="Ciência da Computação">Ciência da Computação</option>
+                        <option value="Direito">Direito</option>
+                        <option value="Enfermagem">Enfermagem</option>
+                        <option value="Engenharia Civil">Engenharia Civil</option>
+                        <option value="Pedagogia">Pedagogia</option>
+                        <option value="Psicologia">Psicologia</option>
+                        <option value="Sistemas de Informação">Sistemas de Informação</option>
+                        <option value="Medicina">Medicina</option>
+                    </select>
+                    <select id="editUsuarioSituacao" required>
+                        <option value="ativo">Ativo</option>
+                        <option value="inativo">Inativo</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Salvar Alterações</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Add Disciplina -->
+        <div id="addDisciplina" class="modal">
+            <div class="modal-content">
+                <h3>📚 Nova Disciplina</h3>
+                <form id="formAddDisciplina">
+                    <input type="text" id="addDisciplinaNome" placeholder="Nome da Disciplina" required>
+                    <input type="text" id="addDisciplinaCodigo" placeholder="Código (ex: MAT001)" required>
+                    <select id="addDisciplinaProfessor" required>
+                        <option value="">Selecione o Professor</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Criar Disciplina</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Editar Disciplina -->
+        <div id="editDisciplina" class="modal">
+            <div class="modal-content">
+                <h3>✏️ Editar Disciplina</h3>
+                <form id="formEditDisciplina">
+                    <input type="hidden" id="editDisciplinaId">
+                    <input type="text" id="editDisciplinaNome" placeholder="Nome da Disciplina" required>
+                    <input type="text" id="editDisciplinaCodigo" placeholder="Código" required>
+                    <select id="editDisciplinaProfessor" required>
+                        <option value="">Selecione o Professor</option>
+                    </select>
+                    <select id="editDisciplinaSituacao" required>
+                        <option value="ativa">Ativa</option>
+                        <option value="inativa">Inativa</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Salvar Alterações</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Add Turma -->
+        <div id="addTurma" class="modal">
+            <div class="modal-content" style="max-width: 900px;">
+                <h3>🏫 Nova Turma - Sistema Simplificado</h3>
+                
+                <!-- Informações sobre horários fixos -->
+                <div class="horarios-fixos-info">
+                    <h5>ℹ️ Horários Fixos da Instituição</h5>
+                    <div class="horario-fixo-item">
+                        <span><strong>Matutino:</strong></span>
+                        <span>07:00 - 11:00</span>
+                    </div>
+                    <div class="horario-fixo-item">
+                        <span><strong>Vespertino:</strong></span>
+                        <span>13:00 - 17:00</span>
+                    </div>
+                    <div class="horario-fixo-item">
+                        <span><strong>Noturno:</strong></span>
+                        <span>19:00 - 22:00</span>
+                    </div>
+                </div>
+
+                <form id="formAddTurma">
+                    <!-- Informações Básicas -->
+                    <div class="form-section">
+                        <h4>📋 Informações Básicas</h4>
+                        <div class="form-row">
+                            <input type="text" id="addTurmaCodigo" placeholder="Código da Turma (ex: TURMA001)" required>
+                            <select id="addTurmaCurso" required>
+                                <option value="">Selecione o Curso</option>
+                            </select>
+                            <select id="addTurmaPeriodo" required>
+                                <option value="">Selecione o Período</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Disciplinas Múltiplas - TODAS DISPONÍVEIS -->
+                    <div class="form-section">
+                        <h4>📚 Disciplinas da Turma</h4>
+                        <div class="disciplinas-container" id="disciplinasContainer">
+                            <div class="no-data">Carregando disciplinas disponíveis...</div>
+                        </div>
+                    </div>
+
+                    <!-- Preview da Grade -->
+                    <div class="form-section">
+                        <h4>👀 Preview da Grade Curricular</h4>
+                        <div id="previewGrade" class="preview-container">
+                            <div class="no-data">Selecione disciplinas para ver a grade</div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit">Criar Turma</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Editar Turma -->
+        <div id="editTurma" class="modal">
+            <div class="modal-content">
+                <h3>✏️ Editar Turma</h3>
+                <form id="formEditTurma">
+                    <input type="hidden" id="editTurmaId">
+                    <input type="text" id="editTurmaCodigo" placeholder="Código" required>
+                    <select id="editTurmaCurso" required>
+                        <option value="">Selecione o Curso</option>
+                    </select>
+                    <select id="editTurmaPeriodo" required>
+                        <option value="">Selecione o Período</option>
+                    </select>
+                    <select id="editTurmaSituacao" required>
+                        <option value="ativa">Ativa</option>
+                        <option value="inativa">Inativa</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Salvar Alterações</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Gerenciar Matrículas -->
+        <div id="gerenciarMatriculas" class="modal">
+            <div class="modal-content" style="max-width: 800px;">
+                <h3>🎓 Gerenciar Matrículas</h3>
+                <div class="section-header">
+                    <h4 id="matriculasTurmaNome">Turma: </h4>
+                    <button class="btn-primary" onclick="adicionarMatricula()">+ Matricular Aluno</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aluno</th>
+                                <th>E-mail</th>
+                                <th>CPF</th>
+                                <th>Data Matrícula</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaMatriculas"></tbody>
+                    </table>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Adicionar Matrícula -->
+        <div id="addMatricula" class="modal">
+            <div class="modal-content">
+                <h3>➕ Matricular Aluno</h3>
+                <form id="formAddMatricula">
+                    <input type="hidden" id="addMatriculaTurmaId">
+                    <select id="addMatriculaAluno" required>
+                        <option value="">Selecione o Aluno</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button type="submit">Matricular</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Detalhes da Turma - Grade Curricular -->
+        <div id="detalhesTurmaGrade" class="modal">
+            <div class="modal-content" style="max-width: 1000px;">
+                <h3>📊 Grade Curricular da Turma</h3>
+                <div id="detalhesTurmaConteudo" class="grade-curricular-container">
+                    <!-- Conteúdo será preenchido via JavaScript -->
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-primary" onclick="imprimirGradeTurma()">🖨️ Imprimir Grade</button>
+                    <button type="button" onclick="closeModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Pagamento Mensalidade -->
+        <div id="modalPagamento" class="modal">
+            <div class="modal-content">
+                <h3>💳 Pagamento de Mensalidade</h3>
+                <div id="detalhesPagamento">
+                    <p><strong>Parcela:</strong> <span id="pagamentoParcela"></span></p>
+                    <p><strong>Valor:</strong> R$ <span id="pagamentoValor"></span></p>
+                    <p><strong>Vencimento:</strong> <span id="pagamentoVencimento"></span></p>
+                </div>
+                
+                <form id="formPagamento">
+                    <input type="hidden" id="pagamentoNumeroParcela">
+                    
+                    <div class="metodos-pagamento-modal">
+                        <label class="metodo-pagamento">
+                            <input type="radio" name="metodoPagamentoModal" value="pix" required>
+                            <div class="metodo-content">
+                                <span class="metodo-icon">⚡</span>
+                                <span class="metodo-text">PIX</span>
+                            </div>
+                        </label>
+                        
+                        <label class="metodo-pagamento">
+                            <input type="radio" name="metodoPagamentoModal" value="cartao">
+                            <div class="metodo-content">
+                                <span class="metodo-icon">💳</span>
+                                <span class="metodo-text">Cartão de Crédito</span>
+                            </div>
+                        </label>
+                        
+                        <label class="metodo-pagamento">
+                            <input type="radio" name="metodoPagamentoModal" value="boleto">
+                            <div class="metodo-content">
+                                <span class="metodo-icon">📄</span>
+                                <span class="metodo-text">Boleto Bancário</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit">Confirmar Pagamento</button>
+                        <button type="button" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal para Visualizar Alunos da Turma -->
+        <div id="modalAlunosTurma" class="modal">
+            <div class="modal-content" style="max-width: 1000px;">
+                <h3>👥 Alunos da Turma</h3>
+                <div id="conteudoAlunosTurma">
+                    <!-- Conteúdo será preenchido via JavaScript -->
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
